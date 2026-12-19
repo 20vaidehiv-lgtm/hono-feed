@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. This file is generated from commit messages by [git-cliff](https://git-cliff.org) when the `release` workflow runs.
 
-## [1.3.1](https://github.com/otnc/hono-feed/releases/tag/v1.3.1) - 2026-12-17
+## [1.3.1](https://github.com/betterlib/hono-feed/releases/tag/v1.3.1) - 2026-12-17
 
 ### Bug fixes
 
@@ -17,7 +17,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - Drop the v5 release-candidate note and point Node.js 20 users to Hono v4
 
-## [1.3.0](https://github.com/otnc/hono-feed/releases/tag/v1.3.0) - 2026-12-02
+## [1.3.0](https://github.com/betterlib/hono-feed/releases/tag/v1.3.0) - 2026-12-02
 
 ### Features
 
@@ -40,7 +40,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - Tighten the README and unify its terminology
 
-## [1.2.0](https://github.com/otnc/hono-feed/releases/tag/v1.2.0) - 2026-10-14
+## [1.2.0](https://github.com/betterlib/hono-feed/releases/tag/v1.2.0) - 2026-10-14
 
 ### Features
 
@@ -78,7 +78,7 @@ All notable changes to this project are documented here. This file is generated 
 - Remove reference to optional fields in RSS conformance test description
 - Add waitUntil and hono/jsx recipes for notifyHub and feedLinks
 
-## [1.1.0](https://github.com/otnc/hono-feed/releases/tag/v1.1.0) - 2026-07-14
+## [1.1.0](https://github.com/betterlib/hono-feed/releases/tag/v1.1.0) - 2026-07-14
 
 ### Features
 
@@ -92,13 +92,13 @@ All notable changes to this project are documented here. This file is generated 
 - **discovery:** Percent-encode non-BMP href characters correctly
 - **atom:** Reject a relative atom:id from the link/self fallback
 
-## [1.0.1](https://github.com/otnc/hono-feed/releases/tag/v1.0.1) - 2026-07-10
+## [1.0.1](https://github.com/betterlib/hono-feed/releases/tag/v1.0.1) - 2026-07-10
 
 ### Bug fixes
 
 - Forgot to change
 
-## [1.0.0](https://github.com/otnc/hono-feed/releases/tag/v1.0.0) - 2026-07-10
+## [1.0.0](https://github.com/betterlib/hono-feed/releases/tag/v1.0.0) - 2026-07-10
 
 ### Features
 
@@ -131,14 +131,14 @@ All notable changes to this project are documented here. This file is generated 
 - Clarify format-query fallback and Feed.toInput() sharing
 - Add logo
 
-## [0.7.1](https://github.com/otnc/hono-feed/releases/tag/v0.7.1) - 2026-07-09
+## [0.7.1](https://github.com/betterlib/hono-feed/releases/tag/v0.7.1) - 2026-07-09
 
 ### Bug fixes
 
 - **rss:** Emit managingEditor on every RSS version, not just 2.0
 - **xml:** EscapeText now preserves carriage returns round-trip
 
-## [0.7.0](https://github.com/otnc/hono-feed/releases/tag/v0.7.0) - 2026-07-09
+## [0.7.0](https://github.com/betterlib/hono-feed/releases/tag/v0.7.0) - 2026-07-09
 
 ### Features
 
@@ -174,13 +174,13 @@ All notable changes to this project are documented here. This file is generated 
 - **websub:** Cite WebSub sec. 6 (Publishing), not sec. 5
 - Document paging.prevArchive/nextArchive in the Pagination section
 
-## [0.6.1](https://github.com/otnc/hono-feed/releases/tag/v0.6.1) - 2026-07-07
+## [0.6.1](https://github.com/betterlib/hono-feed/releases/tag/v0.6.1) - 2026-07-07
 
 ### Bug fixes
 
 - Three patch-level issues found in the pre-0.7.0 review
 
-## [0.6.0](https://github.com/otnc/hono-feed/releases/tag/v0.6.0) - 2026-07-07
+## [0.6.0](https://github.com/betterlib/hono-feed/releases/tag/v0.6.0) - 2026-07-07
 
 ### Features
 
@@ -188,7 +188,7 @@ All notable changes to this project are documented here. This file is generated 
 - Pre-serialization 304 shortcut (etagFrom) and lazy input
 - Podcast support (iTunes + Podcasting 2.0 namespaces, RSS 2.0)
 
-## [0.5.1](https://github.com/otnc/hono-feed/releases/tag/v0.5.1) - 2026-07-07
+## [0.5.1](https://github.com/betterlib/hono-feed/releases/tag/v0.5.1) - 2026-07-07
 
 ### Bug fixes
 
@@ -198,7 +198,7 @@ All notable changes to this project are documented here. This file is generated 
 - Xmlns:content declaration matches the actual <content:encoded> gate
 - ParseAccept respects quoted-string boundaries
 
-## [0.5.0](https://github.com/otnc/hono-feed/releases/tag/v0.5.0) - 2026-07-07
+## [0.5.0](https://github.com/betterlib/hono-feed/releases/tag/v0.5.0) - 2026-07-07
 
 ### Features
 
@@ -228,7 +228,7 @@ All notable changes to this project are documented here. This file is generated 
 - Add missing strictAccept row to the options table
 - Mention validateInput for low-level serializer callers
 
-## [0.4.3](https://github.com/otnc/hono-feed/releases/tag/v0.4.3) - 2026-07-06
+## [0.4.3](https://github.com/betterlib/hono-feed/releases/tag/v0.4.3) - 2026-07-06
 
 ### Features
 
@@ -242,7 +242,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - Move pr-labeler scripts out of the workflow YAML
 
-## [0.4.2](https://github.com/otnc/hono-feed/releases/tag/v0.4.2) - 2026-07-06
+## [0.4.2](https://github.com/betterlib/hono-feed/releases/tag/v0.4.2) - 2026-07-06
 
 ### Bug fixes
 
@@ -262,7 +262,7 @@ All notable changes to this project are documented here. This file is generated 
 - Change "X" to "Twitter"
 - Fix Enclosure.length doc comment and document its actual behavior
 
-## [0.4.1](https://github.com/otnc/hono-feed/releases/tag/v0.4.1) - 2026-07-05
+## [0.4.1](https://github.com/betterlib/hono-feed/releases/tag/v0.4.1) - 2026-07-05
 
 ### Performance
 
@@ -281,7 +281,7 @@ All notable changes to this project are documented here. This file is generated 
 - **atom:** Extract atomFeedIdentity shared by 0.3/1.0
 - **negotiate:** Build the four membership guards from one factory
 
-## [0.4.0](https://github.com/otnc/hono-feed/releases/tag/v0.4.0) - 2026-07-05
+## [0.4.0](https://github.com/betterlib/hono-feed/releases/tag/v0.4.0) - 2026-07-05
 
 ### Features
 
@@ -292,7 +292,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - **cacheControl:** Add announce for recommended format
 
-## [0.3.1](https://github.com/otnc/hono-feed/releases/tag/v0.3.1) - 2026-07-03
+## [0.3.1](https://github.com/betterlib/hono-feed/releases/tag/v0.3.1) - 2026-07-03
 
 ### Bug fixes
 
@@ -314,7 +314,7 @@ All notable changes to this project are documented here. This file is generated 
 - Rewrap prose to one sentence per line
 - Add `HONOFEED_DEP` wiki
 
-## [0.3.0](https://github.com/otnc/hono-feed/releases/tag/v0.3.0) - 2026-07-02
+## [0.3.0](https://github.com/betterlib/hono-feed/releases/tag/v0.3.0) - 2026-07-02
 
 ### Features
 
@@ -329,7 +329,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - Dispatch format serializers via a map
 
-## [0.2.0](https://github.com/otnc/hono-feed/releases/tag/v0.2.0) - 2026-06-30
+## [0.2.0](https://github.com/betterlib/hono-feed/releases/tag/v0.2.0) - 2026-06-30
 
 ### Features
 
@@ -346,7 +346,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - Add feedRenderer description
 
-## [0.1.0](https://github.com/otnc/hono-feed/releases/tag/v0.1.0) - 2026-06-30
+## [0.1.0](https://github.com/betterlib/hono-feed/releases/tag/v0.1.0) - 2026-06-30
 
 ### Features
 
@@ -372,24 +372,24 @@ All notable changes to this project are documented here. This file is generated 
 
 - Add README and CONTRIBUTING
 
-[1.3.1]: https://github.com/otnc/hono-feed/compare/v1.3.0...v1.3.1
-[1.3.0]: https://github.com/otnc/hono-feed/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/otnc/hono-feed/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/otnc/hono-feed/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/otnc/hono-feed/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/otnc/hono-feed/compare/v0.7.1...v1.0.0
-[0.7.1]: https://github.com/otnc/hono-feed/compare/v0.7.0...v0.7.1
-[0.7.0]: https://github.com/otnc/hono-feed/compare/v0.6.1...v0.7.0
-[0.6.1]: https://github.com/otnc/hono-feed/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/otnc/hono-feed/compare/v0.5.1...v0.6.0
-[0.5.1]: https://github.com/otnc/hono-feed/compare/v0.5.0...v0.5.1
-[0.5.0]: https://github.com/otnc/hono-feed/compare/v0.4.3...v0.5.0
-[0.4.3]: https://github.com/otnc/hono-feed/compare/v0.4.2...v0.4.3
-[0.4.2]: https://github.com/otnc/hono-feed/compare/v0.4.1...v0.4.2
-[0.4.1]: https://github.com/otnc/hono-feed/compare/v0.4.0...v0.4.1
-[0.4.0]: https://github.com/otnc/hono-feed/compare/v0.3.1...v0.4.0
-[0.3.1]: https://github.com/otnc/hono-feed/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/otnc/hono-feed/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/otnc/hono-feed/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/otnc/hono-feed/releases/tag/v0.1.0
+[1.3.1]: https://github.com/betterlib/hono-feed/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/betterlib/hono-feed/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/betterlib/hono-feed/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/betterlib/hono-feed/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/betterlib/hono-feed/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/betterlib/hono-feed/compare/v0.7.1...v1.0.0
+[0.7.1]: https://github.com/betterlib/hono-feed/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/betterlib/hono-feed/compare/v0.6.1...v0.7.0
+[0.6.1]: https://github.com/betterlib/hono-feed/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/betterlib/hono-feed/compare/v0.5.1...v0.6.0
+[0.5.1]: https://github.com/betterlib/hono-feed/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/betterlib/hono-feed/compare/v0.4.3...v0.5.0
+[0.4.3]: https://github.com/betterlib/hono-feed/compare/v0.4.2...v0.4.3
+[0.4.2]: https://github.com/betterlib/hono-feed/compare/v0.4.1...v0.4.2
+[0.4.1]: https://github.com/betterlib/hono-feed/compare/v0.4.0...v0.4.1
+[0.4.0]: https://github.com/betterlib/hono-feed/compare/v0.3.1...v0.4.0
+[0.3.1]: https://github.com/betterlib/hono-feed/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/betterlib/hono-feed/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/betterlib/hono-feed/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/betterlib/hono-feed/releases/tag/v0.1.0
 
