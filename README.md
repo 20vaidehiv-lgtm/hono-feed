@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://github.com/otnc/hono-feed">
+  <a href="https://github.com/betterlib/hono-feed">
     <img src="./assets/logo.png" width="500" height="auto" alt="hono-feed"/>
   </a>
 </div>
@@ -8,7 +8,7 @@
 
 **English** | [日本語](README.ja.md)
 
-[![npm](https://img.shields.io/npm/v/hono-feed)](https://www.npmjs.com/package/hono-feed) [![npm](https://img.shields.io/npm/dm/hono-feed)](https://www.npmjs.com/package/hono-feed) [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/otnc/hono-feed/ci.yml?branch=main)](https://github.com/otnc/hono-feed/actions) [![GitHub](https://img.shields.io/github/license/otnc/hono-feed)](https://github.com/otnc/hono-feed/blob/main/LICENSE) [![GitHub commit activity](https://img.shields.io/github/commit-activity/m/otnc/hono-feed)](https://github.com/otnc/hono-feed/pulse) [![GitHub last commit](https://img.shields.io/github/last-commit/otnc/hono-feed)](https://github.com/otnc/hono-feed/commits/main)
+[![npm](https://img.shields.io/npm/v/hono-feed)](https://www.npmjs.com/package/hono-feed) [![npm](https://img.shields.io/npm/dm/hono-feed)](https://www.npmjs.com/package/hono-feed) [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/betterlib/hono-feed/ci.yml?branch=main)](https://github.com/betterlib/hono-feed/actions) [![GitHub](https://img.shields.io/github/license/betterlib/hono-feed)](https://github.com/betterlib/hono-feed/blob/main/LICENSE) [![GitHub commit activity](https://img.shields.io/github/commit-activity/m/betterlib/hono-feed)](https://github.com/betterlib/hono-feed/pulse) [![GitHub last commit](https://img.shields.io/github/last-commit/betterlib/hono-feed)](https://github.com/betterlib/hono-feed/commits/main)
 
 > RSS, Atom and JSON Feed for [Hono](https://hono.dev) — done right.
 
@@ -801,10 +801,10 @@ For more details, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Contributors
 
-Thanks to [all contributors](https://github.com/otnc/hono-feed/graphs/contributors)!
+Thanks to [all contributors](https://github.com/betterlib/hono-feed/graphs/contributors)!
 
-<a href="https://github.com/otnc/hono-feed/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=otnc/hono-feed" />
+<a href="https://github.com/betterlib/hono-feed/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=betterlib/hono-feed" />
 </a>
 
 ## Authors
