@@ -10,13 +10,13 @@
     "feed",
     "middleware"
   ],
-  "homepage": "https://github.com/otnc/hono-feed#readme",
+  "homepage": "https://github.com/betterlib/hono-feed#readme",
   "bugs": {
-    "url": "https://github.com/otnc/hono-feed/issues"
+    "url": "https://github.com/betterlib/hono-feed/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/otnc/hono-feed.git"
+    "url": "git+https://github.com/betterlib/hono-feed.git"
   },
   "license": "MIT",
   "author": "otoneko. (https://github.com/otnc)",
