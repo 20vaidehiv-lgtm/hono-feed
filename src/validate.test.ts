@@ -47,8 +47,7 @@ describe('validateInput', () => {
     expect(() => validateInput(bad, 'rss')).toThrow(/feed\.published.*valid Date/)
   })
 
-
-    it('rejects an invalid podcast trailer pubDate', () => {
+  it('rejects an invalid podcast trailer pubDate', () => {
     const bad: FeedInput = {
       options: {
         title: 't',
