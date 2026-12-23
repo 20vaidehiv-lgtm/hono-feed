@@ -611,8 +611,10 @@ All options for `serveFeed(c, input, options?)`:
 | `cacheControl` | `string \| CacheControlDirectives \| false` | `'public, max-age=3600'` | `Cache-Control` header (see [Cache-Control](#cache-control); `false` to omit) |
 | `etag` | `boolean \| ((body: string) => string)` | `true` | Send an `ETag` and answer `304` on a match: `true` for the built-in weak FNV-1a-64 hash, a function for your own tag (e.g. from a revision you already track), or `false` to omit |
 | `etagFrom` | `() => string \| Promise<string>` | – | Answer `If-None-Match` from a value that is cheap to get, without resolving `input` or serializing (see [Skipping work on a 304](#skipping-work-on-a-304)) |
-| `lastModified` | `boolean` | `true` | Send `Last-Modified` from `feed.updated` |
+| `lastModified` | `boolean` | `true` | Send `Last-Modified` from `feed.updated`, or from the latest item date when it is unset |
 | `baseUrl` | `string` | request origin | Base for turning relative URLs into absolute ones |
+| `robots` | `string` | – | `X-Robots-Tag` header, e.g. `'noindex'` (see [Extra response headers](#extra-response-headers)) |
+| `contentDisposition` | `string \| ContentDispositionOptions` | – | `Content-Disposition` header, e.g. `{ filename: 'feed.xml' }` (see [Extra response headers](#extra-response-headers)) |
 | `pretty` | `boolean` | `false` | Indent the output for readability |
 | `rssVersion` | `RssVersion` | `'2.0'` | Which RSS version / structure to emit |
 | `atomVersion` | `AtomVersion` | `'1.0'` | Which Atom version to emit |
@@ -650,8 +652,10 @@ new Feed({ title: 'Blog', link: 'https://example.com/', absolutizeContent: true 
 | `cacheControl` | `string \| CacheControlDirectives \| false` | `'public, max-age=3600'` | `Cache-Control` ヘッダー ([Cache-Control](#cache-control) を参照。`false` で省略) |
 | `etag` | `boolean \| ((body: string) => string)` | `true` | `ETag` を送り、一致したら `304` を返す。`true` は組み込みの弱い FNV-1a-64 ハッシュ、関数は独自のタグ (すでに管理しているリビジョンなど)、`false` は送らない |
 | `etagFrom` | `() => string \| Promise<string>` | – | `input` の解決やシリアライズをせずに、低コストで取れる値で `If-None-Match` に答える ([304 で処理を省く](#304-で処理を省く)を参照) |
-| `lastModified` | `boolean` | `true` | `feed.updated` から `Last-Modified` を送る |
+| `lastModified` | `boolean` | `true` | `feed.updated` から `Last-Modified` を送る。未設定なら記事の最も新しい日付を使う |
 | `baseUrl` | `string` | リクエストの origin | 相対 URL を絶対 URL に変換するときの基準 |
+| `robots` | `string` | – | `X-Robots-Tag` ヘッダー。`'noindex'` など ([追加のレスポンスヘッダー](#追加のレスポンスヘッダー) を参照) |
+| `contentDisposition` | `string \| ContentDispositionOptions` | – | `Content-Disposition` ヘッダー。`{ filename: 'feed.xml' }` など ([追加のレスポンスヘッダー](#追加のレスポンスヘッダー) を参照) |
 | `pretty` | `boolean` | `false` | 出力をインデントして読みやすくする |
 | `rssVersion` | `RssVersion` | `'2.0'` | 出力する RSS のバージョンと構造 |
 | `atomVersion` | `AtomVersion` | `'1.0'` | 出力する Atom のバージョン |
@@ -759,7 +763,8 @@ Beyond `guid` / `locked` / `funding` / `transcript` / `chapters`, these [Podcast
 | `podcast:person` | `person: [{ name, role?, group?, img?, href? }]` | same |
 | `podcast:license` | `license: { identifier, url? }` | same |
 | `podcast:location` | `location: { name, geo?, osm? }` | same |
-| `podcast:images` | `images: { srcset }` | same |
+| `podcast:image` | `podcastImage: { href, alt?, aspectRatio?, width?, height?, type?, purpose? }` | same |
+| `podcast:images` (deprecated) | `images: { srcset }` | same |
 | `podcast:socialInteract` | `socialInteract: [{ protocol, uri?, accountId?, accountUrl?, priority? }]` | same |
 | `podcast:medium` | `medium: 'podcast' \| 'music' \| 'video' \| …` | — |
 | `podcast:trailer` | `trailer: [{ title, url, pubDate, length?, type?, season? }]` | — |
@@ -779,7 +784,7 @@ feed.addItem({
 })
 ```
 
-URLs (`img`, `href`, the license `url`, `uri`, `accountUrl`, the trailer `url`) are resolved against `baseUrl`. `podcastSeason` and `podcastEpisode` are separate from the iTunes `season` and `episode` because the Podcasting 2.0 versions can carry a name or display label and a fractional number. `podcast:value` (Value4Value) and `podcast:liveItem` are not modeled; use `customXml` if you need them.
+URLs (`img`, `href`, the license `url`, `uri`, `accountUrl`, the trailer `url`) are resolved against `baseUrl`. `podcastImage` takes one image or an array, and is separate from `image`, which is `itunes:image`. The namespace deprecated `podcast:images` in its favor, so setting `images` still emits the element but logs a [`HONOFEED_DEP0004`](HONOFEED_DEP.md) warning. `podcastSeason` and `podcastEpisode` are separate from the iTunes `season` and `episode` because the Podcasting 2.0 versions can carry a name or display label and a fractional number. `podcast:value` (Value4Value) and `podcast:liveItem` are not modeled; use `customXml` if you need them.
 
 ## Feed discovery
 
@@ -801,7 +806,8 @@ For an HTML `<head>`:
 | `podcast:person` | `person: [{ name, role?, group?, img?, href? }]` | 同じ |
 | `podcast:license` | `license: { identifier, url? }` | 同じ |
 | `podcast:location` | `location: { name, geo?, osm? }` | 同じ |
-| `podcast:images` | `images: { srcset }` | 同じ |
+| `podcast:image` | `podcastImage: { href, alt?, aspectRatio?, width?, height?, type?, purpose? }` | 同じ |
+| `podcast:images` (非推奨) | `images: { srcset }` | 同じ |
 | `podcast:socialInteract` | `socialInteract: [{ protocol, uri?, accountId?, accountUrl?, priority? }]` | 同じ |
 | `podcast:medium` | `medium: 'podcast' \| 'music' \| 'video' \| …` | なし |
 | `podcast:trailer` | `trailer: [{ title, url, pubDate, length?, type?, season? }]` | なし |
@@ -821,7 +827,7 @@ feed.addItem({
 })
 ```
 
-URL (`img`、`href`、ライセンスの `url`、`uri`、`accountUrl`、トレーラーの `url`)は `baseUrl` を基準に絶対 URL になります。`podcastSeason` と `podcastEpisode` を iTunes の `season` と `episode` から分けているのは、Podcasting 2.0 の要素には名前や表示用のラベルと、小数の番号を指定できるためです。`podcast:value` (Value4Value)と `podcast:liveItem` は扱いません。必要なら `customXml` を使ってください。
+URL (`img`、`href`、ライセンスの `url`、`uri`、`accountUrl`、トレーラーの `url`)は `baseUrl` を基準に絶対 URL になります。`podcastImage` には画像を 1 つ、または配列で渡します。`itunes:image` を表す `image` とは別のフィールドです。`podcast:images` は Podcasting 2.0 の仕様で非推奨になり、`podcast:image` に置き換えられました。`images` を指定しても要素は引き続き出力しますが、[`HONOFEED_DEP0004`](HONOFEED_DEP.ja.md) の警告を出します。`podcastSeason` と `podcastEpisode` を iTunes の `season` と `episode` から分けているのは、Podcasting 2.0 の要素には名前や表示用のラベルと、小数の番号を指定できるためです。`podcast:value` (Value4Value)と `podcast:liveItem` は扱いません。必要なら `customXml` を使ってください。
 
 ## フィードの発見
 
@@ -1246,10 +1252,10 @@ const warnings = lintInput({ options, items }, 'rss')
 ```
 
 :::kiritan{locale=en}
-Every rule has an id (`LintRuleId`), so you can turn off the ones you accept: `lintInput(input, 'rss', { ignore: ['feed-language', 'item-count'] })`. The `future-date` rule compares against the current time; pass `now` to make a test deterministic.
+Every rule has an id (`LintRuleId`), so you can turn off the ones you accept: `lintInput(input, 'rss', { ignore: ['feed-language', 'item-count'] })`. The `future-date` rule compares against the current time; pass `now` to make a test deterministic. With `absolutizeContent` set, `relative-url` reports only the URLs that option leaves relative; this assumes a base URL, which `serveFeed` always has and the serializers need as `baseUrl`. `item-author` accepts a feed-level `author` for Atom and JSON Feed, where items inherit it, but not for RSS.
 :::
 :::kiritan{locale=ja}
-すべてのルールに ID (`LintRuleId`) があり、許容するルールを無効にできます。たとえば `lintInput(input, 'rss', { ignore: ['feed-language', 'item-count'] })` のように指定します。`future-date` ルールは現在時刻と比べるので、テストで結果を固定したい場合は `now` を渡してください。
+すべてのルールに ID (`LintRuleId`) があり、許容するルールを無効にできます。たとえば `lintInput(input, 'rss', { ignore: ['feed-language', 'item-count'] })` のように指定します。`future-date` ルールは現在時刻と比べるので、テストで結果を固定したい場合は `now` を渡してください。`absolutizeContent` を設定していると、`relative-url` はこのオプションで書き換えられずに残る相対 URL だけを報告します。これはベース URL がある前提の動作です。`serveFeed` では常にありますが、シリアライザーを直接呼ぶ場合は `baseUrl` を渡してください。`item-author` は、記事がフィードの著者を引き継ぐ Atom と JSON Feed ではフィードの `author` があれば警告しません。RSS では警告します。
 :::
 
 :::kiritan{locale=en}
