@@ -242,7 +242,7 @@ describe('lintInput rules', () => {
     })
     expect(lintInput(ok, 'rss')).toEqual([])
   })
-   it('warns when RSS drops additional enclosures', () => {
+  it('warns when RSS drops additional enclosures', () => {
     const input = withItem({
       enclosure: [
         { url: 'https://a.test/1.mp3', type: 'audio/mpeg', length: 100 },
